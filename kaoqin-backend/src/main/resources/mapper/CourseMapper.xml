@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.CourseMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.Course">
+        SELECT 
+            c.*,
+            u.real_name as teacherName
+        FROM course c
+        LEFT JOIN sys_users u ON c.teacher_id = u.id
+        WHERE c.id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.Course">
+        SELECT 
+            c.*,
+            u.real_name as teacherName
+        FROM course c
+        LEFT JOIN sys_users u ON c.teacher_id = u.id
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.Course" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course (course_code, course_name, teacher_id, classroom, week_day, start_time, end_time, semester, weeks, status, create_time)
+        VALUES (#{courseCode}, #{courseName}, #{teacherId}, #{classroom}, #{weekDay}, #{startTime}, #{endTime}, #{semester}, #{weeks}, #{status}, #{createTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.Course">
+        UPDATE course
+        SET course_code = #{courseCode}, course_name = #{courseName}, teacher_id = #{teacherId}, 
+            classroom = #{classroom}, week_day = #{weekDay}, start_time = #{startTime}, 
+            end_time = #{endTime}, semester = #{semester}, weeks = #{weeks}, status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM course WHERE id = #{id}
+    </delete>
+    
+    <select id="selectByTeacherId" parameterType="java.lang.Long" resultType="com.kaoqin.entity.Course">
+        SELECT 
+            c.*,
+            u.real_name as teacherName
+        FROM course c
+        LEFT JOIN sys_users u ON c.teacher_id = u.id
+        WHERE c.teacher_id = #{teacherId}
+    </select>
+</mapper>

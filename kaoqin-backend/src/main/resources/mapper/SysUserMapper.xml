@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.SysUserMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.SysUser">
+        INSERT INTO sys_users (username, password, real_name, student_no, role, department_id, rfid_card, status, create_time, update_time)
+        VALUES (#{username}, #{password}, #{realName}, #{studentNo}, #{role}, #{departmentId}, #{rfidCard}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.SysUser">
+        UPDATE sys_users
+        SET username = #{username}, password = #{password}, real_name = #{realName}, student_no = #{studentNo},
+            role = #{role}, department_id = #{departmentId}, rfid_card = #{rfidCard}, status = #{status}, update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM sys_users WHERE id = #{id}
+    </delete>
+    
+    <select id="selectOneByUsername" parameterType="java.lang.String" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE username = #{username}
+    </select>
+    
+    <select id="selectByUsername" parameterType="java.lang.String" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE username = #{username}
+    </select>
+    
+    <select id="selectByRole" parameterType="java.lang.String" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE role = #{role}
+    </select>
+    
+    <select id="selectByRfidCard" parameterType="java.lang.String" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE rfid_card = #{rfidCard}
+    </select>
+    
+    <select id="selectByStudentNo" parameterType="java.lang.String" resultType="com.kaoqin.entity.SysUser">
+        SELECT * FROM sys_users WHERE student_no = #{studentNo}
+    </select>
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.DepartmentMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.Department">
+        SELECT * FROM departments WHERE id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.Department">
+        SELECT * FROM departments
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.Department">
+        INSERT INTO departments (dept_code, dept_name, parent_id, create_time)
+        VALUES (#{deptCode}, #{deptName}, #{parentId}, #{createTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.Department">
+        UPDATE departments
+        SET dept_code = #{deptCode}, dept_name = #{deptName}, parent_id = #{parentId}, create_time = #{createTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM departments WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.AttendanceMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.Attendance">
+        SELECT * FROM attendance WHERE id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.Attendance">
+        SELECT 
+            a.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            u.class_name as className,
+            c.course_name as courseName
+        FROM attendance a
+        LEFT JOIN sys_users u ON a.student_id = u.id
+        LEFT JOIN course c ON a.course_id = c.id
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.Attendance">
+        INSERT INTO attendance (course_id, student_id, attendance_date, week_no, status, create_time, update_time)
+        VALUES (#{courseId}, #{studentId}, #{attendanceDate}, #{weekNo}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.Attendance">
+        UPDATE attendance
+        SET course_id = #{courseId}, student_id = #{studentId}, attendance_date = #{attendanceDate}, week_no = #{weekNo},
+            status = #{status}, update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM attendance WHERE id = #{id}
+    </delete>
+    
+    <select id="selectByCourseIdAndDate" parameterType="map" resultType="com.kaoqin.entity.Attendance">
+        SELECT * FROM attendance WHERE course_id = #{courseId} AND attendance_date = #{date}
+    </select>
+    
+    <select id="selectByStudentIdAndCourseId" parameterType="map" resultType="com.kaoqin.entity.Attendance">
+        SELECT * FROM attendance WHERE student_id = #{studentId} AND course_id = #{courseId}
+    </select>
+    
+    <select id="selectAttendanceStatistics" parameterType="java.lang.Long" resultType="map">
+        SELECT 
+            COUNT(*) as total_count,
+            SUM(CASE WHEN status = '正常' THEN 1 ELSE 0 END) as normal_count,
+            SUM(CASE WHEN status = '缺勤' THEN 1 ELSE 0 END) as absent_count,
+            SUM(CASE WHEN status = '迟到' THEN 1 ELSE 0 END) as late_count
+        FROM attendance WHERE course_id = #{courseId}
+    </select>
+    
+    <select id="selectWeeklyAttendance" parameterType="map" resultType="map">
+        SELECT 
+            week_no,
+            COUNT(*) as total_count,
+            SUM(CASE WHEN status = '正常' THEN 1 ELSE 0 END) as normal_count,
+            SUM(CASE WHEN status = '缺勤' THEN 1 ELSE 0 END) as absent_count
+        FROM attendance 
+        WHERE course_id = #{courseId} AND week_no BETWEEN #{startWeek} AND #{endWeek}
+        GROUP BY week_no
+        ORDER BY week_no
+    </select>
+</mapper>

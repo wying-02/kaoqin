@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.CourseStudentMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.CourseStudent">
+        SELECT * FROM course_student WHERE id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.CourseStudent">
+        SELECT * FROM course_student
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.CourseStudent">
+        INSERT INTO course_student (course_id, student_id, create_time)
+        VALUES (#{courseId}, #{studentId}, #{createTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.CourseStudent">
+        UPDATE course_student
+        SET course_id = #{courseId}, student_id = #{studentId}, create_time = #{createTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM course_student WHERE id = #{id}
+    </delete>
+</mapper>

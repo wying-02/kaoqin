@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.TeacherMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.Teacher">
+        SELECT * FROM teacher WHERE id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.Teacher">
+        SELECT * FROM teacher
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.Teacher">
+        INSERT INTO teacher (user_id, teacher_code, department_id, title, create_time)
+        VALUES (#{userId}, #{teacherCode}, #{departmentId}, #{title}, #{createTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.Teacher">
+        UPDATE teacher
+        SET user_id = #{userId}, teacher_code = #{teacherCode}, department_id = #{departmentId}, title = #{title}, create_time = #{createTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM teacher WHERE id = #{id}
+    </delete>
+</mapper>

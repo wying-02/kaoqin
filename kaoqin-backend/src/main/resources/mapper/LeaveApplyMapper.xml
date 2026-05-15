@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kaoqin.mapper.LeaveApplyMapper">
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.kaoqin.entity.LeaveApply">
+        SELECT 
+            la.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            c.course_name as courseName,
+            t.real_name as teacherName
+        FROM leave_apply la
+        LEFT JOIN sys_users u ON la.student_id = u.id
+        LEFT JOIN course c ON la.course_id = c.id
+        LEFT JOIN sys_users t ON la.teacher_id = t.id
+        WHERE la.id = #{id}
+    </select>
+    
+    <select id="selectList" resultType="com.kaoqin.entity.LeaveApply">
+        SELECT 
+            la.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            c.course_name as courseName,
+            t.real_name as teacherName
+        FROM leave_apply la
+        LEFT JOIN sys_users u ON la.student_id = u.id
+        LEFT JOIN course c ON la.course_id = c.id
+        LEFT JOIN sys_users t ON la.teacher_id = t.id
+    </select>
+    
+    <insert id="insert" parameterType="com.kaoqin.entity.LeaveApply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO leave_apply (student_id, course_id, leave_type, start_date, end_date, reason, status, create_time)
+        VALUES (#{studentId}, #{courseId}, #{leaveType}, #{startDate}, #{endDate}, #{reason}, #{status}, #{createTime})
+    </insert>
+    
+    <update id="updateById" parameterType="com.kaoqin.entity.LeaveApply">
+        UPDATE leave_apply
+        SET student_id = #{studentId}, course_id = #{courseId}, leave_type = #{leaveType}, 
+            start_date = #{startDate}, end_date = #{endDate}, reason = #{reason},
+            status = #{status}, teacher_id = #{teacherId}, approve_time = #{approveTime}, 
+            approve_comment = #{approveComment}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM leave_apply WHERE id = #{id}
+    </delete>
+    
+    <select id="selectByStudentId" parameterType="java.lang.Long" resultType="com.kaoqin.entity.LeaveApply">
+        SELECT 
+            la.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            c.course_name as courseName,
+            t.real_name as teacherName
+        FROM leave_apply la
+        LEFT JOIN sys_users u ON la.student_id = u.id
+        LEFT JOIN course c ON la.course_id = c.id
+        LEFT JOIN sys_users t ON la.teacher_id = t.id
+        WHERE la.student_id = #{studentId}
+    </select>
+    
+    <select id="selectByCourseId" parameterType="java.lang.Long" resultType="com.kaoqin.entity.LeaveApply">
+        SELECT 
+            la.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            c.course_name as courseName,
+            t.real_name as teacherName
+        FROM leave_apply la
+        LEFT JOIN sys_users u ON la.student_id = u.id
+        LEFT JOIN course c ON la.course_id = c.id
+        LEFT JOIN sys_users t ON la.teacher_id = t.id
+        WHERE la.course_id = #{courseId}
+    </select>
+    
+    <select id="selectByStatus" parameterType="java.lang.String" resultType="com.kaoqin.entity.LeaveApply">
+        SELECT 
+            la.*,
+            u.real_name as studentName,
+            u.student_no as studentNo,
+            c.course_name as courseName,
+            t.real_name as teacherName
+        FROM leave_apply la
+        LEFT JOIN sys_users u ON la.student_id = u.id
+        LEFT JOIN course c ON la.course_id = c.id
+        LEFT JOIN sys_users t ON la.teacher_id = t.id
+        WHERE la.status = #{status}
+    </select>
+</mapper>
